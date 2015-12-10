@@ -3,7 +3,9 @@
 * Language - We're a C#/.NET codebase.
 * Devenv - VS2015 with ReSharper.
 * Command Line - Git Bash (Git for Windows)
+
 ## C# Coding Standard
+
 ### The Basics
 * Cluster code logically. No more than two consecutive newlines permitted.
 * 3 spaces/tab, no newline before opening curly brace. Newlines before curlies indicate legacy code.
@@ -12,12 +14,14 @@
 * Prioritize readability over micro-optimizations.
 * Code should be self-commenting. Comments should explain 'why', not 'what'.
 * Nest collections sparingly.
+
 ### Class Design
 * Favor immutability and composition over inheritance. Follow SOLID design principles.
 * Constructor's sole purpose is dependency injection. Move work to `public void Initialize()` method.
 * Avoid nulls. If nulls don't enter our system, we don't need to defensively check for them.
 * Avoid `struct`. Struct is only permitted for interop e.g. with Windows API.
 * Depend upon abstractions, not concretions. Expose interfaces to classes.
+
 ### *.cs Layout
 ```csharp
 [imports]
@@ -36,6 +40,7 @@ namespace Upper.CamelCase {
    }
 }
 ```
+
 ### Import Guidelines
 * Order alphabetically. Use Resharper's Organize Imports.
  
@@ -52,6 +57,7 @@ In general, avoid the singleton pattern and favor constructor dependency-injecti
 * Singleton statics at top of class definition as integral to understanding class purpose.
 * Static `T instance` field should be named `instance`.
 * Instance Getter should be Property `T.Instance`.
+
 #### Example
 ```csharp
 class ClassName {
@@ -60,11 +66,14 @@ class ClassName {
    private static readonly GetInstance() { /* ... */ }
 }
 ```
+
 ### Fields
+
 #### Guidelines
 * Favor immutability via `readonly` fields.
 * Sort by `IsStatic` then `IsReadOnly` then `HasFieldInitializer`.
 * Break above rules and cluster relevant fields together in larger, SRP-violating classes. Space clusters for readability.
+
 #### Ordering
 ```csharp
 private static readonly X field = new X();
@@ -76,17 +85,20 @@ private X field;
 ```
 
 ### Constructors
+
 #### Guidelines
 * Should only be used for dependency injection. Leverage Fody.Constructors.
 * Should do little work. Move work to `Initialize()` method.
 * Follow Method Guidelines where possible.
 
 ### Properties
+
 #### Guidelines
 * Leverage C# 6.0 arrow operator in getters. Favor immutability.
 * Duplicating property and backing field okay. e.g. `public string Name => name;`
 * Delegate heavy work to Getter method. e.g. `public string Path => GetPath();`
 * Generally should be fast. E.g. simple field accessors / getters. Avoid heavy computation.
+
 #### Examples
 * [Dargon.Modifications.ModificationImpl](https://github.com/the-dargon-project/the-dargon-project/blob/master/Dargon.Modifications.Impl/ModificationImpl.cs)
 * [Dargon.RADS.Archives.RiotArchive](https://github.com/the-dargon-project/Dargon.RADS/blob/master/Archives/RiotArchive.cs)
