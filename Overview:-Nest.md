@@ -47,3 +47,62 @@ Executable eggs may leverage `Dargon.Services` to communicate with `nestd` in or
 
 ## Restart Signals
 Upon shutdown, `nestd` sends a shutdown signal to hosted hatchlings. The shutdown signal includes a `ShutdownReason`. Hatchlings may call `host.SetRestartToken(HatchlingParameters hatchlingParameters)` where `hatchlingParameters` contains the parameters to restart the egg.
+
+# Installation Layout
+The below installation layout is copied from [Dargon.Nest/InstallationLayout.txt](https://github.com/the-dargon-project/Dargon.Nest/blob/master/InstallationLayout.txt)
+
+```
+root
+:- deployments
+:  '- dargon-client
+:     :- CHANNEL                    stable
+:     :- REMOTE                     https://packages.dargon.io
+:     :- VERSION                    0.0.0
+:     :- LOCK
+:     :- bundles
+:     :  :- client
+:     :  :  :- init.json
+:     :  :  :- REMOTE
+:     :  :  :- VERSION
+:     :  :  :- cored
+:     :  :  :- dargon-cli
+:     :  :  '- dargon-client
+:     :  '- nest  
+:     :     :- REMOTE
+:     :     :- VERSION
+:     :     :- nest
+:     :     :- nestd
+:     :     :  :- nestd.exe
+:     :     :  '- NEST_INIT
+:     :     '- nest-host
+:     :        '- nest-host.exe
+:     :- cache
+:     :  :- 3d72a9ce
+:     :  '- b45a81f1
+:     :- config
+:     :  :- client
+:     :  :  '- system-state.json
+:     :  '- nest
+:     :     '- system-state.json
+:     :- init
+:     :  :- init.exe
+:     :  :- FILELIST
+:     :  :- REMOTE
+:     :  '- VERSION
+:     :- logs
+:     :  :- client
+:     :  :  '- cored.log
+:     :  '- nest
+:     :     '- nestd.log
+:     :- restart
+:     :  '- trinket-10382
+:     :- stage
+:     :  '- client
+:     :     '- cored
+:     :        '- NEST_READY
+:     '- temp
+:        '- a9fe3452
+:           '- cored
+'- stage
+   '- dargon-client
+```
