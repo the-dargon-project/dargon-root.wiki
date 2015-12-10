@@ -8,7 +8,7 @@
 
 ### The Basics
 * Cluster code logically. No more than two consecutive newlines permitted.
-* 3 spaces/tab, no newline before opening curly brace. Newlines before curlies indicate legacy code.
+* 3 spaces/tab, no newline before opening curly brace. Violation indicates legacy code.
 * Emphasis on reducing line count while maintaining readability.
 * Avoid `#region`. It's only permitted for fencing interface implementations.
 * Prioritize readability over micro-optimizations.
