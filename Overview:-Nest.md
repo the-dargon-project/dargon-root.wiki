@@ -7,7 +7,7 @@ Dargon.Nest is our application distribution system. Features include automated d
 
 `Deployments` represent collections of bundles. Think of deployments as application releases. For example, the `dargon-client` deployment contains `core`, `client`, `trinket`, and `nest`.
 
-`Eggs`, `Bundles`, and `Deployments` all contain `VERSION` files, which are formatted semver-style; that is, in `major.minor.patch-prerelease` format.
+`Eggs`, `Bundles`, and `Deployments` all contain `VERSION` files, which are formatted semver-style; that is, in `major.minor.patch-prerelease` format. They also contain `REMOTE` files, which indicate their patching servers.
 
 # Nest Applications
 Executable eggs deploy a file named `{egg-name}.dll` or `{egg-name.exe}` which export a public class implementing `NestApplication`.
